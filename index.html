@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SSOP Document Template</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #5a2d82;
+            padding-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #5a2d82;
+        }
+
+        .page-indicator {
+            color: #666;
+            font-weight: bold;
+        }
+
+        .title-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title-section h1 {
+            color: #5a2d82;
+            font-size: 28px;
+            margin-bottom: 10px;
+            min-height: 35px;
+        }
+
+        .title-section p {
+            color: #5a2d82;
+            font-size: 16px;
+            font-weight: bold;
+            min-height: 20px;
+        }
+
+        /* Metadata Grid */
+        .metadata-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: #e8e8e8;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .metadata-item {
+            display: flex;
+            gap: 10px;
+        }
+
+        .metadata-label {
+            font-weight: bold;
+            width: 120px;
+        }
+
+        .metadata-input {
+            flex: 1;
+            border: 1px solid #999;
+            padding: 5px 8px;
+            font-size: 14px;
+            border-radius: 3px;
+        }
+
+        /* Purpose Section */
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-weight: bold;
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #5a2d82;
+            border-radius: 50%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-title-text {
+            font-weight: bold;
+            font-size: 16px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title-text::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #5a2d82;
+            border-radius: 50%;
+        }
+
+        .text-input {
+            width: 100%;
+            border: 1px solid #ccc;
+            padding: 10px;
+            font-size: 14px;
+            border-radius: 3px;
+            font-family: Arial, sans-serif;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: #5a2d82;
+            background-color: #f9f9ff;
+        }
+
+        /* PPE Icons Section */
+        .ppe-icons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        .ppe-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .ppe-icon:hover {
+            transform: scale(1.05);
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            background: #0052cc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+        }
+
+        .icon-label {
+            font-size: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .ppe-icon.selected .icon-circle {
+            background: #004199;
+            border: 3px solid #5a2d82;
+        }
+
+        /* List Section */
+        .list-section {
+            margin-bottom: 30px;
+        }
+
+        .list-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: flex-start;
+        }
+
+        .list-number {
+            font-weight: bold;
+            min-width: 25px;
+            color: #5a2d82;
+        }
+
+        .list-input {
+            flex: 1;
+            border: 1px solid #ccc;
+            padding: 8px 10px;
+            font-size: 14px;
+            border-radius: 3px;
+            font-family: Arial, sans-serif;
+        }
+
+        .list-input:focus {
+            outline: none;
+            border-color: #5a2d82;
+            background-color: #f9f9ff;
+        }
+
+        .add-item-btn {
+            background: #0052cc;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .add-item-btn:hover {
+            background: #003d99;
+        }
+
+        .remove-item-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .remove-item-btn:hover {
+            background: #ff5252;
+        }
+
+        /* Procedure Step Styling */
+        .procedure-step {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .procedure-header {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .procedure-number {
+            font-weight: bold;
+            color: #5a2d82;
+            min-width: 25px;
+        }
+
+        .procedure-title-input {
+            flex: 1;
+            min-width: 200px;
+            border: 1px solid #ccc;
+            padding: 8px 10px;
+            font-size: 14px;
+            border-radius: 3px;
+            font-family: Arial, sans-serif;
+        }
+
+        .procedure-title-input:focus {
+            outline: none;
+            border-color: #5a2d82;
+            background-color: #f9f9ff;
+        }
+
+        .procedure-controls {
+            display: flex;
+            gap: 5px;
+        }
+
+        .toggle-detail-btn {
+            background: #5a2d82;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.3s ease;
+        }
+
+        .toggle-detail-btn:hover {
+            background: #451f5f;
+        }
+
+        .toggle-detail-btn.expanded::after {
+            content: ' ▼';
+        }
+
+        .toggle-detail-btn:not(.expanded)::after {
+            content: ' ▶';
+        }
+
+        .procedure-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .procedure-details.expanded {
+            display: block;
+        }
+
+        .detail-section {
+            margin-bottom: 12px;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #5a2d82;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
+        .detail-textarea {
+            width: 100%;
+            border: 1px solid #ccc;
+            padding: 8px 10px;
+            font-size: 13px;
+            border-radius: 3px;
+            font-family: Arial, sans-serif;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .detail-textarea:focus {
+            outline: none;
+            border-color: #5a2d82;
+            background-color: #f9f9ff;
+        }
+
+        .image-upload-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .image-upload-btn {
+            background: #0052cc;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.3s ease;
+        }
+
+        .image-upload-btn:hover {
+            background: #003d99;
+        }
+
+        .image-preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .image-preview {
+            position: relative;
+            border-radius: 3px;
+            overflow: hidden;
+            border: 2px solid #ddd;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-remove-btn {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 2px 6px;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 11px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .image-preview:hover .image-remove-btn {
+            opacity: 1;
+        }
+
+        .hidden-file-input {
+            display: none;
+        }
+
+        /* Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 14px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn-save {
+            background: #0052cc;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #003d99;
+        }
+
+        .btn-clear {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-clear:hover {
+            background: #c0c0c0;
+        }
+
+        .btn-print {
+            background: #5a2d82;
+            color: white;
+        }
+
+        .btn-print:hover {
+            background: #451f5f;
+        }
+
+        /* Injuries/Incidents Section */
+        .incident-item {
+            background: #f0f0f0;
+            padding: 12px;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .incident-input {
+            flex: 1;
+            min-width: 200px;
+            border: 1px solid #ccc;
+            padding: 6px 8px;
+            font-size: 13px;
+            border-radius: 3px;
+            font-family: Arial, sans-serif;
+        }
+
+        .incident-input:focus {
+            outline: none;
+            border-color: #5a2d82;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .action-buttons {
+                display: none;
+            }
+            .procedure-details {
+                display: block !important;
+            }
+            .image-remove-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .metadata-grid {
+                grid-template-columns: 1fr;
+            }
+            .ppe-icons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .container {
+                padding: 20px;
+            }
+            .procedure-header {
+                flex-wrap: wrap;
+            }
+            .section-header {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.min.js"></script>
+</head>
+<body>
+    <div class="container" id="exportContent">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">📋</div>
+            <div class="page-indicator">Page 1 of 3</div>
+        </div>
+
+        <!-- Title Section -->
+        <div class="title-section">
+            <h1 id="displayTitle">Title of SSOP</h1>
+            <p id="displayArea">Area (Paper Mill, Primary, Material Handling)</p>
+        </div>
+
+        <!-- Metadata -->
+        <div class="metadata-grid">
+            <div class="metadata-item">
+                <span class="metadata-label">Department:</span>
+                <input type="text" class="metadata-input" placeholder="SSOP">
+            </div>
+            <div class="metadata-item">
+                <span class="metadata-label">Document Type:</span>
+                <input type="text" class="metadata-input" placeholder="SSOP">
+            </div>
+            <div class="metadata-item">
+                <span class="metadata-label">Document #:</span>
+                <input type="text" class="metadata-input">
+            </div>
+            <div class="metadata-item">
+                <span class="metadata-label">Approved by:</span>
+                <input type="text" class="metadata-input">
+            </div>
+            <div class="metadata-item">
+                <span class="metadata-label">Created:</span>
+                <input type="date" class="metadata-input">
+            </div>
+            <div class="metadata-item" style="grid-column: 1/-1;">
+                <span class="metadata-label">Title:</span>
+                <input type="text" class="metadata-input title-input" id="titleInput" placeholder="Enter title here..." value="Title of SSOP">
+            </div>
+            <div class="metadata-item" style="grid-column: 1/-1;">
+                <span class="metadata-label">Area:</span>
+                <input type="text" class="metadata-input area-input" id="areaInput" placeholder="Enter area here..." value="Area (Paper Mill, Primary, Material Handling)">
+            </div>
+        </div>
+
+        <!-- Purpose Section -->
+        <div class="section">
+            <div class="section-title-text">Purpose:</div>
+            <textarea class="text-input" id="purposeText" rows="4" placeholder="Enter the purpose of this SSOP..."></textarea>
+        </div>
+
+        <!-- PPE Section -->
+        <div class="section">
+            <div class="section-title">PPE Required (Click to Select):</div>
+            <div class="ppe-icons">
+                <div class="ppe-icon" onclick="togglePPE(this)">
+                    <div class="icon-circle">👢</div>
+                    <div class="icon-label">Foot Protection</div>
+                </div>
+                <div class="ppe-icon" onclick="togglePPE(this)">
+                    <div class="icon-circle">😷</div>
+                    <div class="icon-label">Dust Mask</div>
+                </div>
+                <div class="ppe-icon" onclick="togglePPE(this)">
+                    <div class="icon-circle">🛡️</div>
+                    <div class="icon-label">Face Shield</div>
+                </div>
+                <div class="ppe-icon" onclick="togglePPE(this)">
+                    <div class="icon-circle">👓</div>
+                    <div class="icon-label">Safety Glasses</div>
+                </div>
+                <div class="ppe-icon" onclick="togglePPE(this)">
+                    <div class="icon-circle">🤖</div>
+                    <div class="icon-label">Hard Hat</div>
+                </div>
+                <div class="ppe-icon" onclick="togglePPE(this)">
+                    <div class="icon-circle">🧤</div>
+                    <div class="icon-label">Hand Protection</div>
+                </div>
+                <div class="ppe-icon" onclick="togglePPE(this)">
+                    <div class="icon-circle">🪂</div>
+                    <div class="icon-label">Fall Protection</div>
+                </div>
+                <div class="ppe-icon" onclick="togglePPE(this)">
+                    <div class="icon-circle">⚡</div>
+                    <div class="icon-label">Welding Mask</div>
+                </div>
+                <div class="ppe-icon" onclick="togglePPE(this)">
+                    <div class="icon-circle">👕</div>
+                    <div class="icon-label">Hi-Visibility Clothing</div>
+                </div>
+                <div class="ppe-icon" onclick="togglePPE(this)">
+                    <div class="icon-circle">🧥</div>
+                    <div class="icon-label">Protective Clothing</div>
+                </div>
+                <div class="ppe-icon" onclick="togglePPE(this)">
+                    <div class="icon-circle">💨</div>
+                    <div class="icon-label">Respirators</div>
+                </div>
+                <div class="ppe-icon" onclick="togglePPE(this)">
+                    <div class="icon-circle">🎒</div>
+                    <div class="icon-label">Breathing Apparatus</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PPE Required List -->
+        <div class="section">
+            <div class="section-title-text">PPE Required (Detailed List):</div>
+            <div class="list-section" id="ppeList">
+                <div class="list-item">
+                    <span class="list-number">1.</span>
+                    <input type="text" class="list-input" placeholder="Enter PPE item...">
+                    <button class="remove-item-btn" onclick="removeItem(this)">Remove</button>
+                </div>
+            </div>
+            <button class="add-item-btn" onclick="addPPEItem()">+ Add PPE Item</button>
+        </div>
+
+        <!-- Specific Tools Section -->
+        <div class="section">
+            <div class="section-title-text">Specific Tools Required:</div>
+            <div class="list-section" id="toolsList">
+                <div class="list-item">
+                    <span class="list-number">•</span>
+                    <input type="text" class="list-input" placeholder="Enter tool...">
+                    <button class="remove-item-btn" onclick="removeItem(this)">Remove</button>
+                </div>
+            </div>
+            <button class="add-item-btn" onclick="addToolItem()">+ Add Tool</button>
+        </div>
+
+        <!-- Specific Hazards Section -->
+        <div class="section">
+            <div class="section-title-text">Specific Hazards:</div>
+            <div class="list-section" id="hazardsList">
+                <div class="list-item">
+                    <span class="list-number">•</span>
+                    <input type="text" class="list-input" placeholder="Enter hazard...">
+                    <button class="remove-item-btn" onclick="removeItem(this)">Remove</button>
+                </div>
+            </div>
+            <button class="add-item-btn" onclick="addHazardItem()">+ Add Hazard</button>
+        </div>
+
+        <!-- Procedure Steps Section -->
+        <div class="section">
+            <div class="section-title">Procedure Steps:</div>
+            <div class="list-section" id="stepsList">
+                <div class="procedure-step">
+                    <div class="procedure-header">
+                        <span class="procedure-number">1.</span>
+                        <input type="text" class="procedure-title-input" placeholder="Enter procedure step title...">
+                        <div class="procedure-controls">
+                            <button class="toggle-detail-btn" onclick="toggleDetails(this)"></button>
+                        </div>
+                        <button class="remove-item-btn" onclick="removeProcedureStep(this)">Remove</button>
+                    </div>
+                    <div class="procedure-details">
+                        <div class="detail-section">
+                            <div class="detail-label">Description:</div>
+                            <textarea class="detail-textarea" placeholder="Enter detailed description of this step..."></textarea>
+                        </div>
+                        <div class="detail-section">
+                            <div class="detail-label">Safety Notes:</div>
+                            <textarea class="detail-textarea" placeholder="Enter any safety considerations for this step..."></textarea>
+                        </div>
+                        <div class="detail-section">
+                            <div class="detail-label">Images/Photos:</div>
+                            <div class="image-upload-section">
+                                <button class="image-upload-btn" onclick="triggerImageUpload(this)">📸 Add Image</button>
+                                <input type="file" class="hidden-file-input" accept="image/*" onchange="handleImageUpload(this)">
+                                <div class="image-preview-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Step -->
+            <div style="display:flex; gap:10px; align-items:center; margin-top:10px;">
+                <button class="add-item-btn" onclick="addProcedureStep()">+ Add Step</button>
+            </div>
+        </div>
+
+        <!-- Injuries/Incidents Section -->
+        <div class="section">
+            <div class="section-title">Injuries/Incidents:</div>
+            <div id="incidentsList">
+                <div class="incident-item">
+                    <input type="text" class="incident-input" placeholder="IndustrySafe # (FYXX-XXXX)">
+                    <input type="date" class="incident-input">
+                    <input type="text" class="incident-input" placeholder="Short description of incident">
+                    <button class="remove-item-btn" onclick="removeItem(this)">Remove</button>
+                </div>
+            </div>
+            <button class="add-item-btn" onclick="addIncident()">+ Add Incident Report</button>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="btn btn-save" onclick="saveDocument()">💾 Save as Word</button>
+        <button class="btn btn-print" onclick="window.print()">🖨️ Print</button>
+        <button class="btn btn-clear" onclick="clearAllFields()">🗑️ Clear All</button>
+    </div>
+
+    <script>
+        // Toggle PPE selection
+        function togglePPE(element) {
+            element.classList.toggle('selected');
+        }
+
+        // Toggle Procedure Details
+        function toggleDetails(button) {
+            const details = button.parentElement.parentElement.nextElementSibling;
+            button.classList.toggle('expanded');
+            details.classList.toggle('expanded');
+        }
+
+        // Trigger Image Upload
+        function triggerImageUpload(button) {
+            const input = button.nextElementSibling;
+            input.click();
+        }
+
+        // Handle Image Upload
+        function handleImageUpload(input) {
+            const files = input.files;
+            const container = input.parentElement.querySelector('.image-preview-container');
+
+            for (let file of files) {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const preview = document.createElement('div');
+                        preview.className = 'image-preview';
+                        preview.innerHTML = `
+                            <img src="${e.target.result}" alt="preview">
+                            <button class="image-remove-btn" onclick="this.parentElement.remove()">✕</button>
+                        `;
+                        container.appendChild(preview);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+            input.value = '';
+        }
+
+        // Add PPE Item
+        function addPPEItem() {
+            const container = document.getElementById('ppeList');
+            const itemCount = container.children.length + 1;
+            const newItem = document.createElement('div');
+            newItem.className = 'list-item';
+            newItem.innerHTML = `
+                <span class="list-number">${itemCount}.</span>
+                <input type="text" class="list-input" placeholder="Enter PPE item...">
+                <button class="remove-item-btn" onclick="removeItem(this)">Remove</button>
+            `;
+            container.appendChild(newItem);
+        }
+
+        // Add Tool Item
+        function addToolItem() {
+            const container = document.getElementById('toolsList');
+            const newItem = document.createElement('div');
+            newItem.className = 'list-item';
+            newItem.innerHTML = `
+                <span class="list-number">•</span>
+                <input type="text" class="list-input" placeholder="Enter tool...">
+                <button class="remove-item-btn" onclick="removeItem(this)">Remove</button>
+            `;
+            container.appendChild(newItem);
+        }
+
+        // Add Hazard Item
+        function addHazardItem() {
+            const container = document.getElementById('hazardsList');
+            const newItem = document.createElement('div');
+            newItem.className = 'list-item';
+            newItem.innerHTML = `
+                <span class="list-number">•</span>
+                <input type="text" class="list-input" placeholder="Enter hazard...">
+                <button class="remove-item-btn" onclick="removeItem(this)">Remove</button>
+            `;
+            container.appendChild(newItem);
+        }
+
+        // Add Procedure Step
+        function addProcedureStep() {
+            const container = document.getElementById('stepsList');
+            const stepCount = container.children.length + 1;
+            const newStep = document.createElement('div');
+            newStep.className = 'procedure-step';
+            newStep.innerHTML = `
+                <div class="procedure-header">
+                    <span class="procedure-number">${stepCount}.</span>
+                    <input type="text" class="procedure-title-input" placeholder="Enter procedure step title...">
+                    <div class="procedure-controls">
+                        <button class="toggle-detail-btn" onclick="toggleDetails(this)"></button>
+                    </div>
+                    <button class="remove-item-btn" onclick="removeProcedureStep(this)">Remove</button>
+                </div>
+                <div class="procedure-details">
+                    <div class="detail-section">
+                        <div class="detail-label">Description:</div>
+                        <textarea class="detail-textarea" placeholder="Enter detailed description of this step..."></textarea>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-label">Safety Notes:</div>
+                        <textarea class="detail-textarea" placeholder="Enter any safety considerations for this step..."></textarea>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-label">Images/Photos:</div>
+                        <div class="image-upload-section">
+                            <button class="image-upload-btn" onclick="triggerImageUpload(this)">📸 Add Image</button>
+                            <input type="file" class="hidden-file-input" accept="image/*" onchange="handleImageUpload(this)">
+                            <div class="image-preview-container"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(newStep);
+        }
+
+        // Remove Procedure Step
+        function removeProcedureStep(button) {
+            button.closest('.procedure-step').remove();
+            const steps = document.querySelectorAll('.procedure-step');
+            steps.forEach((s, i) => {
+                const num = s.querySelector('.procedure-number');
+                if (num) num.textContent = (i + 1) + '.';
+            });
+        }
+
+        // Add Incident
+        function addIncident() {
+            const container = document.getElementById('incidentsList');
+            const newItem = document.createElement('div');
+            newItem.className = 'incident-item';
+            newItem.innerHTML = `
+                <input type="text" class="incident-input" placeholder="IndustrySafe # (FYXX-XXXX)">
+                <input type="date" class="incident-input">
+                <input type="text" class="incident-input" placeholder="Short description of incident">
+                <button class="remove-item-btn" onclick="removeItem(this)">Remove</button>
+            `;
+            container.appendChild(newItem);
+        }
+
+        // Remove Item
+        function removeItem(button) {
+            button.parentElement.remove();
+        }
+
+        // Save Document as Word using DOCX library
+        function saveDocument() {
+            try {
+                // Access docx library from global scope
+                const { Document, Packer, Paragraph, HeadingLevel, AlignmentType } = window.docx;
+                
+                const title = document.getElementById('titleInput').value || 'SSOP Document';
+                const area = document.getElementById('areaInput').value || 'Area';
+                const purpose = document.getElementById('purposeText').value || '';
+
+                // Collect PPE items
+                const ppeItems = [];
+                document.querySelectorAll('#ppeList .list-input').forEach(input => {
+                    if (input.value.trim()) {
+                        ppeItems.push(new Paragraph({
+                            text: input.value,
+                            style: "List Paragraph"
+                        }));
+                    }
+                });
+
+                // Collect Tools
+                const toolItems = [];
+                document.querySelectorAll('#toolsList .list-input').forEach(input => {
+                    if (input.value.trim()) {
+                        toolItems.push(new Paragraph({
+                            text: input.value,
+                            style: "List Paragraph"
+                        }));
+                    }
+                });
+
+                // Collect Hazards
+                const hazardItems = [];
+                document.querySelectorAll('#hazardsList .list-input').forEach(input => {
+                    if (input.value.trim()) {
+                        hazardItems.push(new Paragraph({
+                            text: input.value,
+                            style: "List Paragraph"
+                        }));
+                    }
+                });
+
+                // Collect Procedure Steps
+                const stepItems = [];
+                document.querySelectorAll('.procedure-step').forEach((step, index) => {
+                    const titleInput = step.querySelector('.procedure-title-input');
+                    const textareas = step.querySelectorAll('.detail-textarea');
+                    const descInput = textareas[0];
+                    const safetyInput = textareas[1];
+                    
+                    if (titleInput && titleInput.value.trim()) {
+                        stepItems.push(new Paragraph({
+                            text: `${index + 1}. ${titleInput.value}`,
+                            heading: HeadingLevel.HEADING_2,
+                            color: "5a2d82"
+                        }));
+                        
+                        if (descInput && descInput.value.trim()) {
+                            stepItems.push(new Paragraph({
+                                text: `Description: ${descInput.value}`,
+                                style: "Normal"
+                            }));
+                        }
+                        
+                        if (safetyInput && safetyInput.value.trim()) {
+                            stepItems.push(new Paragraph({
+                                text: `Safety Notes: ${safetyInput.value}`,
+                                style: "Normal"
+                            }));
+                        }
+                        
+                        stepItems.push(new Paragraph({ text: "" }));
+                    }
+                });
+
+                // Build the document
+                const doc = new Document({
+                    sections: [{
+                        children: [
+                            // Title
+                            new Paragraph({
+                                text: title,
+                                heading: HeadingLevel.HEADING_1,
+                                alignment: AlignmentType.CENTER,
+                                color: "5a2d82"
+                            }),
+                            new Paragraph({
+                                text: area,
+                                alignment: AlignmentType.CENTER,
+                                color: "5a2d82"
+                            }),
+                            new Paragraph({ text: "" }),
+
+                            // Purpose
+                            new Paragraph({
+                                text: "Purpose:",
+                                heading: HeadingLevel.HEADING_2,
+                                color: "5a2d82"
+                            }),
+                            new Paragraph({
+                                text: purpose || "[No purpose entered]"
+                            }),
+                            new Paragraph({ text: "" }),
+
+                            // PPE
+                            new Paragraph({
+                                text: "PPE Required:",
+                                heading: HeadingLevel.HEADING_2,
+                                color: "5a2d82"
+                            }),
+                            ...(ppeItems.length > 0 ? ppeItems : [new Paragraph({ text: "No PPE items entered" })]),
+                            new Paragraph({ text: "" }),
+
+                            // Tools
+                            new Paragraph({
+                                text: "Specific Tools Required:",
+                                heading: HeadingLevel.HEADING_2,
+                                color: "5a2d82"
+                            }),
+                            ...(toolItems.length > 0 ? toolItems : [new Paragraph({ text: "No tools entered" })]),
+                            new Paragraph({ text: "" }),
+
+                            // Hazards
+                            new Paragraph({
+                                text: "Specific Hazards:",
+                                heading: HeadingLevel.HEADING_2,
+                                color: "5a2d82"
+                            }),
+                            ...(hazardItems.length > 0 ? hazardItems : [new Paragraph({ text: "No hazards entered" })]),
+                            new Paragraph({ text: "" }),
+
+                            // Steps
+                            new Paragraph({
+                                text: "Procedure Steps:",
+                                heading: HeadingLevel.HEADING_2,
+                                color: "5a2d82"
+                            }),
+                            ...(stepItems.length > 0 ? stepItems : [new Paragraph({ text: "No steps entered" })])
+                        ]
+                    }]
+                });
+
+                // Generate and download
+                Packer.toBlob(doc).then(blob => {
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = title + '.docx';
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                    alert('✓ Word document saved successfully!');
+                }).catch(err => {
+                    console.error('Error generating document:', err);
+                    alert('❌ Error saving document: ' + err.message);
+                });
+            } catch (err) {
+                console.error('Error in saveDocument:', err);
+                alert('❌ Error: ' + err.message);
+            }
+        }
+
+        // Clear All Fields
+        function clearAllFields() {
+            if (confirm('Are you sure you want to clear all fields?')) {
+                document.querySelectorAll('input, textarea').forEach(el => el.value = '');
+                document.getElementById('titleInput').value = 'Title of SSOP';
+                document.getElementById('areaInput').value = 'Area (Paper Mill, Primary, Material Handling)';
+                document.getElementById('displayTitle').textContent = 'Title of SSOP';
+                document.getElementById('displayArea').textContent = 'Area (Paper Mill, Primary, Material Handling)';
+                document.querySelectorAll('.ppe-icon').forEach(el => el.classList.remove('selected'));
+                document.querySelectorAll('.image-preview').forEach(el => el.remove());
+                localStorage.removeItem('ssop_document');
+            }
+        }
+
+        // Update title display
+        document.getElementById('titleInput').addEventListener('input', (e) => {
+            document.getElementById('displayTitle').textContent = e.target.value || 'Title of SSOP';
+        });
+
+        // Update area display
+        document.getElementById('areaInput').addEventListener('input', (e) => {
+            document.getElementById('displayArea').textContent = e.target.value || 'Area (Paper Mill, Primary, Material Handling)';
+        });
+    </script>
+</body>
+</html>
