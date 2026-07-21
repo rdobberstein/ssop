@@ -552,7 +552,6 @@
             }
         }
     </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.min.js"></script>
 </head>
 <body>
     <div class="container" id="exportContent">
@@ -762,6 +761,7 @@
         <button class="btn btn-clear" onclick="clearAllFields()">🗑️ Clear All</button>
     </div>
 
+    <script src="https://unpkg.com/docx@8.5.0/build/index.js"></script>
     <script>
         // Toggle PPE selection
         function togglePPE(element) {
@@ -913,8 +913,13 @@
         // Save Document as Word using DOCX library
         function saveDocument() {
             try {
-                // Access docx library from global scope
-                const { Document, Packer, Paragraph, HeadingLevel, AlignmentType } = window.docx;
+                // Check if docx library is loaded
+                if (typeof docx === 'undefined') {
+                    alert('❌ Error: Document library is still loading. Please try again in a moment.');
+                    return;
+                }
+
+                const { Document, Packer, Paragraph, HeadingLevel, AlignmentType } = docx;
                 
                 const title = document.getElementById('titleInput').value || 'SSOP Document';
                 const area = document.getElementById('areaInput').value || 'Area';
